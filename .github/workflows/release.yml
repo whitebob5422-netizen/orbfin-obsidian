@@ -1,9 +1,9 @@
 name: release
-# A tag such as 0.14.0, the same as in manifest.json, builds the plugin and puts
-# its three files on a release. Obsidian offers that release to everyone.
+# Publishing a release with a tag such as 0.14.0, the same as in manifest.json,
+# builds the plugin and adds its three files. Obsidian offers them to everyone.
 on:
-  push:
-    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  release:
+    types: [published]
 permissions:
   contents: write
   id-token: write
@@ -21,6 +21,6 @@ jobs:
       - run: npm run build
       - uses: actions/attest-build-provenance@v4
         with: {subject-path: 'plugin/*'}
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" plugin/main.js plugin/manifest.json plugin/styles.css
+      - run: gh release upload "$GITHUB_REF_NAME" plugin/main.js plugin/manifest.json plugin/styles.css
         env:
           GH_TOKEN: ${{ github.token }}
