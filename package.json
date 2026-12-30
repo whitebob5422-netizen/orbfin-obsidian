@@ -1,0 +1,25 @@
+{
+  "name": "orbfin-obsidian",
+  "private": true,
+  "version": "0.14.0",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dependencies": {
+    "mermaid": "13.0.0",
+    "orbfin": "0.14.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@codemirror/commands": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "obsidian": "latest"
+  },
+  "description": "Build and edit Mermaid diagrams with the mouse, and add annotations, pictures and drawings to your notes.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whitebob5422-netizen/orbfin-obsidian.git"
+  }
+}

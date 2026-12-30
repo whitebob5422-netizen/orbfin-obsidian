@@ -1,0 +1,10 @@
+{
+  "id": "orbfin",
+  "name": "Orbfin",
+  "version": "0.14.0",
+  "minAppVersion": "1.8.7",
+  "description": "Build and edit Mermaid diagrams with the mouse, and add annotations, pictures and drawings to your notes.",
+  "author": "whitebob5422-netizen",
+  "authorUrl": "https://github.com/whitebob5422-netizen/orbfin-lang",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,10 @@
+
+/* Follow the colors of the Obsidian theme. */
+.orbfin-ui,.orbfin-ui[data-dark]{--orbfin-font:var(--font-interface);--orbfin-accent:var(--interactive-accent)}
+/* The buttons have titles. Obsidian's own tooltips would also name the whole figure. */
+.orbfin-ui{--no-tooltip:true}
+.orbfin-ui button{box-shadow:none;height:auto}
+.orbfin-menu button{justify-content:flex-start}
+.orbfin-measure{position:absolute;left:0;top:0;width:700px;visibility:hidden;pointer-events:none;z-index:-1}
+/* Reading view shows figures without the frame of the editor. */
+.orbfin-shown .orbfin-editor{border-color:transparent;outline:0}
