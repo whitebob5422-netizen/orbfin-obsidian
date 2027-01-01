@@ -8,3 +8,9 @@
 .orbfin-measure{position:absolute;left:0;top:0;width:700px;visibility:hidden;pointer-events:none;z-index:-1}
 /* Reading view shows figures without the frame of the editor. */
 .orbfin-shown .orbfin-editor{border-color:transparent;outline:0}
+/* Thumbnails of videos. */
+.note-video{--note-accent:var(--interactive-accent);--note-on-accent:var(--text-on-accent);--note-paper:var(--background-primary);--note-code:var(--background-secondary);--note-font:var(--font-interface);--no-tooltip:true}
+.note-video .note-link{color:var(--link-external-color);cursor:var(--cursor-link)}
+.note-video .note-annotate{height:auto;box-shadow:none}
+/* Obsidian's mark of an outside link, after the thumbnail. */
+.note-video+.cm-widgetBuffer+.external-link{display:none}

@@ -5,10 +5,11 @@ import * as view from '@codemirror/view';
 import * as commands from '@codemirror/commands';
 import {Plugin,PluginSettingTab,Setting,Notice,MarkdownRenderChild,editorInfoField,editorLivePreviewField,getLanguage,normalizePath} from 'obsidian';
 import {codeMirror,createEditor,figureFromImage,figuresIn,imageAsset,insertChange,insertItems,openInsertMenu} from 'orbfin/editor';
+import {videoAt,videoItems,videoLinks} from 'orbfin/video';
 
 const words={
-  ja:{insert:'図を挿入',annotate:'この画像に注釈を付ける',saved:'{0} に保存しました。',mermaid:'Mermaid の図も Orbfin で表示する',mermaidMore:'オンにすると、Mermaid の図もマウスで編集でき、注釈や画像を付けられます。オフにすると、Obsidian 標準の表示に戻ります。'},
-  en:{insert:'Insert figure',annotate:'Annotate this picture',saved:'Saved as {0}.',mermaid:'Show Mermaid diagrams with Orbfin',mermaidMore:'When on, Mermaid diagrams can be edited with the mouse and take annotations and pictures. When off, Obsidian draws them.'}
+  ja:{insert:'図を挿入',annotate:'この画像に注釈を付ける',saved:'{0} に保存しました。',video:'動画の表示',mermaid:'Mermaid の図も Orbfin で表示する',mermaidMore:'オンにすると、Mermaid の図もマウスで編集でき、注釈や画像を付けられます。オフにすると、Obsidian 標準の表示に戻ります。'},
+  en:{insert:'Insert figure',annotate:'Annotate this picture',saved:'Saved as {0}.',video:'Look of the video',mermaid:'Show Mermaid diagrams with Orbfin',mermaidMore:'When on, Mermaid diagrams can be edited with the mouse and take annotations and pictures. When off, Obsidian draws them.'}
 };
 const isPicture=f=>/^(png|jpe?g|webp)$/i.test(f?.extension??'');
 const isDark=(doc=activeDocument)=>doc.body.classList.contains('theme-dark');
@@ -66,7 +67,7 @@ export default class OrbfinPlugin extends Plugin {
       resolve:(name,v)=>this.picture(name,path(v)),
       saveImage:(file,asset,v)=>this.savePicture(file,asset,path(v)),
       saveFigure:(file,v)=>this.saveFigure(file,path(v))
-    })));
+    })),state.Prec.highest(videoLinks({locale:this.locale,active:s=>!!s.field(editorLivePreviewField,false)})));
   }
   async setMermaid(on) {
     this.settings.mermaid=on;await this.saveData(this.settings);
@@ -171,15 +172,20 @@ export default class OrbfinPlugin extends Plugin {
     if(!cm)return;
     const found=this.pictureAt(cm);
     if(found)this.offerAnnotation(menu,cm,found);
+    const video=videoAt(cm.state,cm.state.selection.main.head);
     const fill=(menu,items)=>{
       for(const it of items)if(it.divider)menu.addSeparator();else menu.addItem(i=>{
-        i.setTitle(it.label);
+        i.setTitle(it.label);if(it.on)i.setChecked(true);
         if(it.items)fill(i.setSubmenu(),it.items);else i.onClick(it.run);
       });
     };
+    // Submenus are not in the published interface of Obsidian.
+    if(video)menu.addItem(i=>{
+      i.setTitle(this.words.video).setIcon('video').setSection('insert');
+      if(i.setSubmenu)fill(i.setSubmenu(),videoItems(cm,video));
+    });
     menu.addItem(i=>{
       i.setTitle(this.words.insert).setIcon('shapes').setSection('insert');
-      // Submenus are not in the published interface of Obsidian.
       if(i.setSubmenu)fill(i.setSubmenu(),insertItems({...this.insertOptions(cm),previews:false}));
       else i.onClick(()=>this.app.commands.executeCommandById(this.manifest.id+':insert-figure'));
     });

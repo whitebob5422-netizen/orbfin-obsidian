@@ -14,6 +14,7 @@ The recording shows the same editor in VS Code.
 - **Edit the Mermaid you already have.** Diagrams in your notes open in the same editor. The Mermaid text follows every action, and Ctrl+Z (⌘Z on a Mac) takes it back.
 - **Annotate.** Right-click a part of a diagram to add a note, a number or a frame. Right-click a picture in a note and choose **Annotate this picture**. The picture file does not change.
 - **Draw what Mermaid cannot**, such as floor plans and sketches of machines.
+- **Show videos.** In Live Preview, paste a YouTube link on an empty line to get its thumbnail, and pull a corner to change the size. Right-click a link and choose **Look of the video** for link and thumbnail, thumbnail only or link only.
 - **Save as a picture.** The button above a figure writes it to an SVG or PNG file among your attachments, with its annotations inside.
 
 Everything is text in your note: Mermaid with comment lines that begin with `%% orbfin`, or a code block named `orbfin`. Without the plugin, the Mermaid diagrams still show, without the annotations.
@@ -25,7 +26,7 @@ Reading view and PDF export show the same figures. Figures inside quotes and cal
 - Obsidian draws Mermaid with its own renderer. This plugin draws it with Mermaid itself, so a diagram can look a little different. **Show Mermaid diagrams with Orbfin** in the settings of the plugin turns this off.
 - Pictures can be PNG, JPEG or WebP.
 - Editing is made for a mouse. Phones and tablets are not tested yet.
-- The plugin uses no network, no account and no telemetry. It reads and writes only files in your vault.
+- The plugin has no account and no telemetry. The only network use is for thumbnails of YouTube links, which are loaded from YouTube (`i.ytimg.com`) when a note holds one. It reads and writes only files in your vault.
 
 ## Install by hand
 
