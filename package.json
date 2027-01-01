@@ -1,18 +1,20 @@
 {
   "name": "orbfin-obsidian",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.15.0",
   "license": "MIT",
   "scripts": {
     "build": "node build.cjs"
   },
   "dependencies": {
+    "@lezer/markdown": "1.8.3",
     "mermaid": "13.0.0",
-    "orbfin": "0.14.0"
+    "orbfin": "0.15.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "@codemirror/commands": "^6.0.0",
+    "@codemirror/language": "^6.0.0",
     "@codemirror/state": "^6.0.0",
     "@codemirror/view": "^6.0.0",
     "obsidian": "latest"
