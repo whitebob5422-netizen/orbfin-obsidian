@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/whitebob5422-netizen/orbfin-lang/main/integrations/vscode/media/icon.png" alt="" width="96" height="96">
+
 # Orbfin for Obsidian
 
 **Build and edit Mermaid diagrams with the mouse, right in your notes. Add annotations, pictures and drawings that say what they mean.**

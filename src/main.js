@@ -3,7 +3,7 @@
 import * as state from '@codemirror/state';
 import * as view from '@codemirror/view';
 import * as commands from '@codemirror/commands';
-import {Plugin,PluginSettingTab,Setting,Notice,MarkdownRenderChild,editorInfoField,editorLivePreviewField,getLanguage,normalizePath} from 'obsidian';
+import {Plugin,PluginSettingTab,Setting,Notice,MarkdownRenderChild,editorInfoField,editorLivePreviewField,addIcon,getLanguage,normalizePath} from 'obsidian';
 import {codeMirror,createEditor,figureFromImage,figuresIn,imageAsset,insertChange,insertItems,openInsertMenu} from 'orbfin/editor';
 import {videoAt,videoItems,videoLinks} from 'orbfin/video';
 
@@ -13,6 +13,9 @@ const words={
 };
 const isPicture=f=>/^(png|jpe?g|webp)$/i.test(f?.extension??'');
 const isDark=(doc=activeDocument)=>doc.body.classList.contains('theme-dark');
+
+// The Orbfin icon in one color, in the 100 x 100 box that Obsidian gives an icon.
+const logo='<path fill="currentColor" stroke="none" d="M59.3 65.6L56.1 67.3L52.6 68.4L49.6 68.8L46.0 68.6L42.4 67.8L39.1 66.3L36.1 64.3L33.5 61.7L31.5 58.7L30.0 55.4L29.2 51.9L29.0 48.2L29.5 44.6L30.7 41.2L32.5 38.0L34.8 35.3L37.1 33.2L39.1 31.7L41.9 30.3L44.3 29.4L46.8 28.9L49.3 28.8L51.8 29.2L54.2 30.0L56.4 31.1L58.4 32.7L59.9 34.6L61.2 36.9L61.9 39.1L62.1 41.4L61.8 43.6L60.9 46.4L65.2 41.8L68.0 39.2L71.2 36.7L74.2 35.0L78.1 33.4L82.0 32.4L86.3 31.8L91.3 31.5L92.1 31.2L91.8 30.5L88.9 27.2L85.4 23.9L81.8 21.0L77.6 18.1L73.2 15.8L69.0 13.9L64.9 12.5L60.2 11.2L55.4 10.4L51.3 10.1L47.2 10.1L42.5 10.5L37.8 11.5L33.9 12.9L30.6 14.4L27.5 16.2L24.6 18.2L22.3 20.2L19.7 22.7L17.8 25.0L16.0 27.4L14.1 30.5L12.6 33.8L11.5 36.6L10.6 39.5L9.9 43.0L9.4 49.0L9.5 52.0L9.9 55.6L10.7 59.1L11.5 62.0L14.1 64.2L16.7 66.1L19.5 67.7L22.3 69.1L25.1 70.2L28.0 71.1L30.9 71.7L34.4 72.1L37.4 72.2L40.9 72.0L43.8 71.7L47.2 71.0L49.9 70.1L53.2 68.9L56.3 67.4ZM87.8 48.2L87.3 43.0L86.2 38.0L82.1 38.7L78.4 39.8L75.6 41.3L72.9 43.2L69.0 46.8L69.0 51.0L68.3 54.9L66.7 58.9L64.4 62.2L65.1 63.4L65.5 65.2L65.3 67.0L64.7 68.7L63.1 70.5L61.0 71.9L57.4 73.8L53.2 75.6L48.8 76.9L44.2 77.9L40.0 78.3L35.4 78.4L31.2 78.0L26.5 77.1L22.4 75.8L18.3 74.1L20.5 76.6L22.6 78.6L25.2 80.7L27.6 82.3L32.7 85.0L35.4 86.1L38.6 87.1L44.3 88.2L47.6 88.4L50.5 88.4L56.2 87.6L59.5 86.8L62.3 85.9L67.5 83.5L70.4 81.8L72.7 80.1L74.9 78.2L77.3 75.9L80.9 71.4L82.7 68.5L84.0 66.0L86.1 60.6L87.0 57.3L87.4 54.5L87.8 51.1Z"/>';
 
 export default class OrbfinPlugin extends Plugin {
   async onload() {
@@ -43,7 +46,8 @@ export default class OrbfinPlugin extends Plugin {
     }));
     let dark=isDark();
     this.registerEvent(this.app.workspace.on('css-change',()=>{if(dark!==isDark()){dark=isDark();this.redraw()}}));
-    this.addCommand({id:'insert-figure',name:this.words.insert,icon:'shapes',editorCallback:editor=>{
+    addIcon('orbfin',logo);
+    this.addCommand({id:'insert-figure',name:this.words.insert,icon:'orbfin',editorCallback:editor=>{
       const cm=editor.cm,at=cm.coordsAtPos(cm.state.selection.main.head)??cm.dom.getBoundingClientRect();
       openInsertMenu({...this.insertOptions(cm),document:cm.dom.ownerDocument,x:at.left,y:at.bottom??at.top,onClose:()=>cm.focus()});
     }});
@@ -185,7 +189,7 @@ export default class OrbfinPlugin extends Plugin {
       if(i.setSubmenu)fill(i.setSubmenu(),videoItems(cm,video));
     });
     menu.addItem(i=>{
-      i.setTitle(this.words.insert).setIcon('shapes').setSection('insert');
+      i.setTitle(this.words.insert).setIcon('orbfin').setSection('insert');
       if(i.setSubmenu)fill(i.setSubmenu(),insertItems({...this.insertOptions(cm),previews:false}));
       else i.onClick(()=>this.app.commands.executeCommandById(this.manifest.id+':insert-figure'));
     });

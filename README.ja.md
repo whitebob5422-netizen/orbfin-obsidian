@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/whitebob5422-netizen/orbfin-lang/main/integrations/vscode/media/icon.png" alt="" width="96" height="96">
+
 # Orbfin for Obsidian
 
 Obsidian のノートの中で、Mermaid の図、ポンチ絵、写真の注釈を、マウスで編集できるようにします。
